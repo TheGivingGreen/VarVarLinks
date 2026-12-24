@@ -6,6 +6,3 @@
   NODE_VERSION = "22"
 [[plugins]]
   package = "@netlify/plugin-nextjs"
-# Keep the preview out of search. Remove at launch.
-[[headers]]
-  for = "/*"
