@@ -12,7 +12,22 @@ const cover = (t: number) => {
   for (let i = 1; i < COVER.length; i++) if (t <= COVER[i][0]) { const [a, b] = COVER[i - 1], [c, d] = COVER[i]; return b + (d - b) * (t - a) / (c - a); }
   return 1;
 };
-const slot = (p: Piece) => ({ '--dx': p.d.x + '%', '--dy': p.d.y + '%', '--dw': p.d.w + 'cqw', '--mx': p.m.x + '%', '--my': p.m.y + '%', '--mw': p.m.w + 'cqw', aspectRatio: p.ratio, filter: p.blur ? `blur(${p.blur}px)` : undefined }) as CSSProperties;
+// How far each moving layer may travel before it would touch the text or the controls. Measured from the live layout.
+const CLEAR = 8, FLOAT = 12;
+function limits(slide: HTMLElement, controls: DOMRect[]) {
+  const box = (e: Element) => e.getBoundingClientRect(), text = [...slide.querySelectorAll('.slide-text > *')];
+  return new Map([...slide.querySelectorAll<HTMLElement>('[data-depth]')].map(layer => {
+    const own = layer.matches('.slide-text'), parts = own ? text : [...layer.querySelectorAll('.item')];
+    let lo = -Infinity, hi = Infinity;
+    for (const a of parts.map(box)) for (const b of own ? controls : [...controls, ...text.map(box)]) {
+      if (a.top - FLOAT >= b.bottom || a.bottom + FLOAT <= b.top) continue;
+      if (b.left >= a.right) hi = Math.min(hi, Math.max(0, b.left - a.right - CLEAR));
+      if (b.right <= a.left) lo = Math.max(lo, Math.min(0, b.right - a.left + CLEAR));
+    }
+    return [layer, { lo, hi }];
+  }));
+}
+const slot = (p: Piece) => ({ '--dx': p.d.x + '%', '--dy': p.d.y + '%', '--dw': `min(${p.d.w}cqw, ${(p.d.w * 15.77).toFixed(1)}px)`, '--mx': p.m.x + '%', '--my': p.m.y + '%', '--mw': p.m.w + 'cqw', aspectRatio: p.ratio, filter: p.blur ? `blur(${p.blur}px)` : undefined }) as CSSProperties;
 
 export function ComponentSlider() {
   const [current, setCurrent] = useState(0);
@@ -34,7 +49,9 @@ export function ComponentSlider() {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     busy.current = true;
     const W = stage.current!.offsetWidth, t0 = performance.now();
-    const shift = (el: HTMLElement, f: (d: number) => number) => el.querySelectorAll<HTMLElement>('[data-depth]').forEach(l => { l.style.translate = `${f(DEPTH[l.dataset.depth!])}px 0`; });
+    const controls = [...stage.current!.querySelectorAll('.slider-controls button')].map(e => e.getBoundingClientRect());
+    const room = new Map([A, B].map(e => [e, limits(e, controls)]));
+    const shift = (el: HTMLElement, f: (d: number) => number) => room.get(el)!.forEach(({ lo, hi }, l) => { l.style.translate = `${Math.min(hi, Math.max(lo, f(DEPTH[l.dataset.depth!])))}px 0`; });
     A.style.zIndex = '2'; A.style.visibility = 'visible'; B.style.visibility = 'visible'; B.style.zIndex = '1';
     const step = (time: number) => {
       const t = Math.max(0, (time - t0) / DURATION), c = cover(t), k = 1 - (1 - Math.min(1, Math.max(0, (t - .5) / .42))) ** 2;
