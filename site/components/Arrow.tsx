@@ -1,0 +1,2 @@
+export const Arrow = () => <svg className="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M7 4h9v9" fill="none" stroke="currentColor" strokeWidth="2" /></svg>;
+export const Play = () => <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.500" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M19 15.500 34 24 19 32.500z" fill="currentColor" /></svg>;
