@@ -1,0 +1,21 @@
+# Private and source material never enters this public repo
+private/
+reference/
+media/
+*.xlsx
+*.xls
+*.csv
+*.zip
+*.pdf
+.env
+.env.*
+node_modules/
+.next/
+out/
+work/
+qa/
+*.log
+*.tsbuildinfo
+next-env.d.ts
+# Local copies made by npm run import:kit (rights not confirmed yet)
+site/data/catalog-preview.json
