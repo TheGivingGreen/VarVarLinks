@@ -1,6 +1,6 @@
 # VarVarLinks Golf Co. website
 
-Local preview for Kyle's club repair and custom build workshop in Raeford, North Carolina. Next.js and TypeScript with plain CSS, in `site/`. No accounts, keys or paid services. Nothing is deployed.
+Local preview for Kyle's club repair and custom build workshop in Raeford, North Carolina. Next.js and TypeScript with plain CSS, in `site/`. No accounts, keys or paid services are needed to run it. A password-protected preview runs on Netlify from `site/netlify.toml`. It is uploaded by hand, so pushing to GitHub does not update it. There is no public launch yet.
 
 ## Run it
 
