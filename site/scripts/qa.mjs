@@ -3,13 +3,14 @@ import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
 import { mkdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { motion, widths } from './qa-motion.mjs';
 const { chromium } = createRequire(import.meta.url)(process.env.PW || path.join(execSync('npm root -g').toString().trim(), 'playwright'));
 const BASE = process.env.BASE || 'http://localhost:3000';
 const out = path.resolve(import.meta.dirname, '../qa'); await mkdir(out, { recursive: true });
 const b = await chromium.launch();
 const results = [], errors = [], external = new Set();
 const ok = (name, pass, info = '') => results.push([pass ? 'PASS' : 'FAIL', name, pass ? '' : info]);
-const SIZES = [[390, 844], [768, 1024], [1440, 900]];
+const SIZES = [[320, 568], [360, 640], [390, 844], [768, 1024], [1440, 900]];
 async function open(size, opts = {}) {
   const c = await b.newContext({ viewport: { width: size[0], height: size[1] }, permissions: ['clipboard-read', 'clipboard-write'], ...opts });
   const p = await c.newPage(); p.setDefaultTimeout(8000);
@@ -32,6 +33,8 @@ const contrast = () => {
   return bad;
 };
 const tests = {
+  motion: () => motion({ open, go, ok }),
+  widths: () => widths({ open, go, ok }),
   async layout() {
     await Promise.all(SIZES.map(async size => {
       const p = await open(size, { reducedMotion: 'reduce', deviceScaleFactor: 2 }), w = size[0];

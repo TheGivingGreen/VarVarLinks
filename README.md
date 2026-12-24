@@ -30,7 +30,13 @@ npm start
 npm run qa
 ```
 
-`qa` needs `npm start` running and a global Playwright. It covers 390, 768 and 1440 px, keyboard use, focus, contrast, forms, filters, video, and private paths. Screenshots go to `site/qa/`. `check:public` fails if private files, the discarded shop name or supplier details reach the output or git.
+`qa` needs `npm start` running and a global Playwright. It covers page layout from 320 to 1920 px, keyboard use, focus, contrast, forms, filters, video, and private paths.
+
+The slider has its own motion check in `site/scripts/qa-motion.mjs`. It measures floating parts, every slide change, text, buttons and controls at 24 screen sizes. Run part of the suite with `npm run qa -- motion,widths`.
+
+Lessons for reuse in other sliders are in `docs/product-slider-hero-improvements.md`.
+
+Screenshots go to `site/qa/`. `check:public` fails if private files, the discarded shop name or supplier details reach the output or git.
 
 ## Where things live
 

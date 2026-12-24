@@ -149,4 +149,7 @@ input[type=checkbox], input[type=radio] { accent-color: var(--charcoal); width: 
   .review dl > div { grid-template-columns: 1fr auto; } .review dt { grid-column: 1; } .review dd { grid-column: 1; } .review dl .link { grid-column: 2; grid-row: 1 / 3; }
   .results li { grid-template-columns: 1fr; } .results li .avail, .results li .btn { grid-column: 1; grid-row: auto; } .results li .btn { justify-self: start; }
 }
+/* Small phones: the shop button and the three controls share one row, so both tighten a little */
+@media (max-width: 399px) { .slider-controls { gap: 4px; } .slider-controls button { width: 44px; } .slide-text .btn { padding: 12px 13px; font-size: 18px; } }
+@media (max-width: 359px) { .slide-text p { max-width: none; min-height: 42px; font-size: 16px; } .slide-text .btn svg { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }

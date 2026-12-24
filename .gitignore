@@ -11,6 +11,7 @@ media/
 .env.*
 node_modules/
 .next/
+.netlify/
 out/
 work/
 qa/
