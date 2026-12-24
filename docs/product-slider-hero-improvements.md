@@ -2,6 +2,8 @@
 
 Findings from building and testing the VarVarLinks slider, written so they can be moved into the skill. Each one names the file to change. The working code is in this repo: `site/components/ComponentSlider.tsx` (the `limits` function) and `site/scripts/qa-motion.mjs` (the test).
 
+**Status:** applied to the skill as version 1.1.0 and tested on its template. There, pieces are first moved out of the menu and button rows, so they keep their full motion, and the travel limit is the backstop. The original skill is kept as a separate backup.
+
 ## What went wrong
 
 The first test suite passed while the slider still had overlaps. It checked pieces against text and controls with the slides standing still, at 390, 768 and 1440 px. A test that covered motion and more widths found these:
@@ -29,7 +31,7 @@ The first test suite passed while the slider still had overlaps. It checked piec
 
 ### `assets/slider-template.html`: limit layer travel
 
-The template moves layers with `setLayers(A, …)` and `setLayers(B, …)` and no limit, the same pattern that failed here. The change has not been applied to or tested in the template yet.
+The template moves layers with `setLayers(A, …)` and `setLayers(B, …)` and no limit, the same pattern that failed here. The skill's own template had the flaw too: the new test found its blurred corner piece crossing the menu.
 
 Before the first frame of a wipe, measure how far each layer can move before it reaches the text or controls. Clamp every shift to that range.
 
